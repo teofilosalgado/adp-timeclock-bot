@@ -31,6 +31,7 @@ RUN uv run --no-sync playwright install-deps firefox \
 # 3) Copia o código-fonte e instala o pacote do projeto
 COPY README.md ./
 COPY src/ ./src/
+COPY assets/ ./assets/
 RUN uv sync --frozen --no-dev \
     && chown -R appuser:appuser /app
 

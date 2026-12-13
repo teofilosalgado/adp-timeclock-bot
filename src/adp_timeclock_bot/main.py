@@ -8,8 +8,15 @@ from urllib.parse import urlparse
 import pyotp
 import requests
 from camoufox.sync_api import Camoufox
+from ics import Calendar
 
-from adp_timeclock_bot.util import get_logger, get_settings
+from adp_timeclock_bot.constant import NOW
+from adp_timeclock_bot.util import (
+    get_calendar_file_path,
+    get_event_date,
+    get_logger,
+    get_settings,
+)
 
 logger = get_logger(__name__)
 TIMEOUT = 60_000
@@ -31,6 +38,12 @@ PUNCH_BUTTON_SELECTOR = (
 )
 
 
+def is_holiday() -> bool:
+    calendar_file_content = get_calendar_file_path().read_text(encoding="utf-8")
+    calendar = Calendar(calendar_file_content)
+    return any(get_event_date(event) == NOW for event in calendar.events)
+
+
 def _generate_totp(secret: str, min_remaining_seconds: int = 4) -> str:
     """Generate a 6-digit SHA1 TOTP code, waiting if the current window is about to expire."""
     totp = pyotp.TOTP(secret, digits=6, digest=hashlib.sha1, interval=30)  # type: ignore
@@ -44,6 +57,22 @@ def _generate_totp(secret: str, min_remaining_seconds: int = 4) -> str:
 
 def run(headless: bool, dry_run: bool) -> None:
     """Execute the ADP timeclock flow using Camoufox."""
+    logger.info("Etapa 0: Checando se hoje é feriado...")
+    if is_holiday():
+        logger.info("Etapa 0: Hoje é feriado, execução suspendida.")
+        ntfy_topic = get_settings().ntfy_topic
+        if ntfy_topic:
+            requests.post(
+                ntfy_topic,
+                data=f"Hoje, {NOW} é feriado em Londrina, PR.",
+                headers={
+                    "Title": "Processo Suspendido",
+                    "Tags": "green_circle",
+                },
+            )
+        return
+    logger.info("Etapa 0: Hoje não é feriado :( .")
+
     camoufox_config = {
         "geolocation:latitude": get_settings().latitude,
         "geolocation:longitude": get_settings().longitude,
@@ -62,8 +91,9 @@ def run(headless: bool, dry_run: bool) -> None:
             page.set_default_timeout(TIMEOUT)
 
             # Etapa 1: Acessar estritamente a URL inicial
-            logger.info("Etapa 1: Acessando %s", get_settings().url)
+            logger.info("Etapa 1: Acessando %s...", get_settings().url)
             page.goto(get_settings().url, wait_until="domcontentloaded")
+            logger.info("Etapa 1: Acessado com sucesso.")
 
             # Etapa 2: Aceitar redirecionamento automático para wac.das.myatos.net
             logger.info(
@@ -73,13 +103,15 @@ def run(headless: bool, dry_run: bool) -> None:
                 lambda url: urlparse(url).hostname == "wac.das.myatos.net",
                 timeout=TIMEOUT,
             )
+            logger.info("Etapa 2: Redirecionado com sucesso.")
 
             # Etapa 3: Clicar no botão <button form="formTotp"> e aguardar página de login
-            logger.info("Etapa 3: Selecionando autenticação TOTP...")
+            logger.info("Etapa 3: Selecionando método de autenticação TOTP...")
             totp_btn = page.locator(TOTP_METHOD_BUTTON)
             totp_btn.wait_for(state="visible")
             totp_btn.click()
             page.wait_for_url("**/portal/auth.jsp*", timeout=TIMEOUT)
+            logger.info("Etapa 3: Método selecionado com sucesso.")
 
             # Etapa 4: Preencher DAS ID, Password e AUTH Code (TOTP)
             logger.info("Etapa 4: Preenchendo credenciais e TOTP...")
@@ -93,6 +125,7 @@ def run(headless: bool, dry_run: bool) -> None:
             totp_input = page.locator(TOTP_SELECTOR)
             totp_input.fill(code)
             totp_input.press("Enter")
+            logger.info("Etapa 4: Credenciais preenchidas.")
 
             # Etapa 5: Aceitar redirecionamento para a página principal do sistema de ponto
             logger.info(
@@ -103,6 +136,7 @@ def run(headless: bool, dry_run: bool) -> None:
                 timeout=TIMEOUT,
             )
             page.wait_for_load_state("networkidle", timeout=TIMEOUT)
+            logger.info("Etapa 5: Redirecionado com sucesso.")
 
             # Etapa 6: Localizar botão de Bater Ponto
             punch_button = page.locator(PUNCH_BUTTON_SELECTOR).first
@@ -112,6 +146,7 @@ def run(headless: bool, dry_run: bool) -> None:
                 logger.info("Etapa 6: Clicando em 'Bater Ponto'...")
                 punch_button.click()
                 page.wait_for_load_state("networkidle", timeout=TIMEOUT)
+                logger.info("Etapa 6: Ponto batido com sucesso.")
 
             ntfy_topic = get_settings().ntfy_topic
             if ntfy_topic:

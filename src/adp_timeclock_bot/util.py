@@ -1,8 +1,18 @@
 import logging
 import sys
+from datetime import date
 from functools import lru_cache
+from pathlib import Path
 
+from ics import Event
+
+from adp_timeclock_bot.constant import ASSETS_FOLDER_PATH, NOW, TIMEZONE
 from adp_timeclock_bot.model import Settings
+
+
+@lru_cache
+def get_settings():
+    return Settings()  # type: ignore
 
 
 def get_logger(name: str = "app", level: int = logging.DEBUG) -> logging.Logger:
@@ -27,6 +37,21 @@ def get_logger(name: str = "app", level: int = logging.DEBUG) -> logging.Logger:
     return logger
 
 
-@lru_cache
-def get_settings():
-    return Settings()  # type: ignore
+def get_calendar_file_path() -> Path:
+    """Resolve o caminho do arquivo .ics correspondente ao ano da data atual."""
+
+    calendar_file_path = ASSETS_FOLDER_PATH / f"{NOW.year}.ics"
+
+    if not calendar_file_path.is_file():
+        raise FileNotFoundError(
+            f"Arquivo de feriados não encontrado para {NOW.year}: {calendar_file_path}"
+        )
+    return calendar_file_path
+
+
+def get_event_date(event: Event) -> date:
+    """Extrai a data do evento sem deslocar feriados de dia inteiro (VALUE=DATE)."""
+    if event.all_day:
+        return event.begin.date()
+
+    return event.begin.to(str(TIMEZONE)).date()

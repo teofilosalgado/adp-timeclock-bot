@@ -1,0 +1,168 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Feriados API//Brasil//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Feriados Brasil
+X-WR-TIMEZONE:America/Sao_Paulo
+BEGIN:VEVENT
+UID:20260101-Ano-Novo@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260101
+SUMMARY:Ano Novo
+DESCRIPTION:O Ano-Novo ou Réveillon é um evento que acontece quando uma cultura celebra o fim de um ano e o começo do próximo. A celebração do evento é também chamada Réveillon, termo oriundo do verbo francês réveiller, que em português significa DESPERTAR - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260216-Segunda-de-Carnaval@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260216
+DTEND;VALUE=DATE:20260216
+SUMMARY:Segunda de Carnaval
+DESCRIPTION:Ponto Facultativo nas repartições públicas - Feriado FACULTATIVO
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260217-Carnaval@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260217
+DTEND;VALUE=DATE:20260217
+SUMMARY:Carnaval
+DESCRIPTION:Ponto facultativo. Feriado bancário FEBRABAN - agências não funcionam. - Feriado FACULTATIVO
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260218-Quarta-feira-de-Cinzas@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260218
+DTEND;VALUE=DATE:20260218
+SUMMARY:Quarta-feira de Cinzas
+DESCRIPTION:Ponto facultativo. Feriado bancário FEBRABAN - agências abrem somente após o meio-dia. - Feriado FACULTATIVO
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260402-Quinta-feira-Santa@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260402
+DTEND;VALUE=DATE:20260402
+SUMMARY:Quinta-feira Santa
+DESCRIPTION:Ponto facultativo nacional frequentemente adotado por estados e municípios. Na tradição cristã, marca a Instituição da Eucaristia e do Sacerdócio, iniciando o Tríduo Pascal. Em 2026, a data ocorre em 2 de abril. - Feriado FACULTATIVO
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260403-Sexta-feira-Santa@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260403
+SUMMARY:Sexta-feira Santa
+DESCRIPTION:Dia de profunda reflexão cristã sobre a crucificação e morte de Jesus Cristo. Embora celebrada em todo o território nacional e habitualmente declarada ponto facultativo pela Administração Pública Federal, sua natureza jurídica como feriado de guarda é tipicamente municipal, conforme facultado pela Lei Federal nº 9.093/1995. - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260421-Dia-de-Tiradentes@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260421
+DTEND;VALUE=DATE:20260421
+SUMMARY:Dia de Tiradentes
+DESCRIPTION:Joaquim José da Silva Xavier, o Tiradentes foi um dentista, tropeiro, minerador, comerciante, militar e ativista político. É reconhecido como mártir da Inconfidência Mineira e herói nacional. O dia de sua execução, 21 de abril, é feriado nacional. - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260501-Dia-Mundial-do-Trabalho@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260501
+SUMMARY:Dia Mundial do Trabalho
+DESCRIPTION:Feriado nacional instituído originariamente pelo Decreto nº 4.859 de 1924 e posteriormente consolidado pela Lei Federal nº 662 de 1949, com redação atual dada pela Lei Federal nº 10.607 de 2002. A data homenageia a luta histórica dos trabalhadores por direitos fundamentais e melhores condições laborais, sendo um marco civil de reflexão sobre a dignidade do trabalho no Brasil e no mundo. - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260604-Corpus-Christi@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260604
+DTEND;VALUE=DATE:20260604
+SUMMARY:Corpus Christi
+DESCRIPTION:conforme Lei Municipal nº 3.016 de 18/06/1980 - Feriado MUNICIPAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260604-Corpus-Christi@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260604
+DTEND;VALUE=DATE:20260604
+SUMMARY:Corpus Christi
+DESCRIPTION:Ponto facultativo no país, feriado municipal em algumas cidades. Feriado bancário FEBRABAN. - Feriado FACULTATIVO
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260612-Dia-do-Sagrado-Coração-de-Jesus@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260612
+DTEND;VALUE=DATE:20260612
+SUMMARY:Dia do Sagrado Coração de Jesus
+DESCRIPTION:Feriado religioso em honra ao Padroeiro de Londrina, o Sagrado Coração de Jesus. Trata-se de uma data móvel, celebrada na sexta-feira após a oitava de Corpus Christi, conforme estabelecido pela Lei Municipal nº 3.016, de 18 de junho de 1980. - Feriado MUNICIPAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20260907-Independência-do-Brasil@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20260907
+DTEND;VALUE=DATE:20260907
+SUMMARY:Independência do Brasil
+DESCRIPTION:O Dia da Indepência do Brasil, oficialmente a data comemorada é a de 7 de setembro de 1822, em que ocorreu o chamado "Grito do Ipiranga". - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261012-Nossa-Senhora-Aparecida@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261012
+SUMMARY:Nossa Senhora Aparecida
+DESCRIPTION:Nossa Senhora da Conceição Aparecida é a padroeira do Brasil. Sua festa é celebrada em 12 de outubro, um feriado nacional desde que o Papa João Paulo II consagrou a Basílica em 1980. - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261015-Dia-do-Professor@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261015
+SUMMARY:Dia do Professor
+DESCRIPTION:FERIADO ESCOLAR - No dia 15 de outubro de 1827 (dia consagrado à educadora Santa Teresa de Ávila), o Imperador do Brasil, Pedro I, baixou um Decreto Imperial que criou o Ensino Elementar no Brasil. Pelo decreto, "todas as cidades, vilas e lugarejos teriam suas escolas de primeiras letras" - Feriado FACULTATIVO
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261102-Dia-de-Finados@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261102
+SUMMARY:Dia de Finados
+DESCRIPTION:O Dia de Finados ou Dia dos Fiéis Defuntos, (conhecido ainda como Dia dos Mortos no México), é celebrado pela Igreja Católica no dia 2 de novembro e é Feriado Nacional. - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261115-Proclamação-da-República@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261115
+SUMMARY:Proclamação da República
+DESCRIPTION:A Proclamação da República foi um levante político-militar ocorrido em 15 de novembro de 1889 que instaurou a forma Republicana Federativa Presidencialista de governo no Brasil, derrubando a Monarquia e, por conseguinte, o imperador dom Pedro II. - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261120-Dia-Nacional-de-Zumbi-e-da-Consciência-Negra@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261120
+SUMMARY:Dia Nacional de Zumbi e da Consciência Negra
+DESCRIPTION:Dia Nacional de Zumbi ou Dia da Consciência Negra é Feriado Nacional, conforme Lei 14.759/2023 - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261210-Aniversário-de-Londrina@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261210
+SUMMARY:Aniversário de Londrina
+DESCRIPTION:conforme Lei Municipal nº 3.016 de 18/06/1980 - Feriado MUNICIPAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261225-Natal@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261225
+SUMMARY:Natal
+DESCRIPTION:Feriado nacional estabelecido pela Lei Federal nº 662, de 6 de abril de 1949, com redação atualizada pela Lei nº 10.607, de 19 de dezembro de 2002. A data celebra o nascimento de Jesus Cristo, sendo um feriado civil obrigatório em todo o território brasileiro, destinado a festividades religiosas e familiares de tradição cristã. - Feriado NACIONAL
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-Após-o-meio-dia,-Véspera-de-Ano-Novo@teofilosalgado.github.io
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20261231
+SUMMARY:Após o meio-dia, Véspera de Ano Novo
+DESCRIPTION:De acordo com o Decreto nº 18882-E de 01 de junho de 2015 - Feriado FACULTATIVO
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
