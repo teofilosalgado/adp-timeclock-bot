@@ -57,29 +57,29 @@ def _generate_totp(secret: str, min_remaining_seconds: int = 4) -> str:
 
 def run(headless: bool, dry_run: bool) -> None:
     """Execute the ADP timeclock flow using Camoufox."""
-    logger.info("Etapa 0: Checando se hoje é feriado...")
-    if is_holiday():
-        logger.info("Etapa 0: Hoje é feriado, execução suspendida.")
-        ntfy_topic = get_settings().ntfy_topic
-        if ntfy_topic:
-            requests.post(
-                ntfy_topic,
-                data=f"Hoje, {NOW} é feriado em Londrina, PR.",
-                headers={
-                    "Title": "Processo Suspendido",
-                    "Tags": "green_circle",
-                },
-            )
-        return
-    logger.info("Etapa 0: Hoje não é feriado :( .")
-
-    camoufox_config = {
-        "geolocation:latitude": get_settings().latitude,
-        "geolocation:longitude": get_settings().longitude,
-        "timezone": "America/Sao_Paulo",
-    }
-
     try:
+        camoufox_config = {
+            "geolocation:latitude": get_settings().latitude,
+            "geolocation:longitude": get_settings().longitude,
+            "timezone": "America/Sao_Paulo",
+        }
+
+        logger.info("Etapa 0: Checando se hoje é feriado...")
+        if is_holiday():
+            logger.info("Etapa 0: Hoje é feriado, execução suspendida.")
+            ntfy_topic = get_settings().ntfy_topic
+            if ntfy_topic:
+                requests.post(
+                    ntfy_topic,
+                    data=f"Hoje, {NOW} é feriado em Londrina, PR.",
+                    headers={
+                        "Title": "Processo Suspendido",
+                        "Tags": "green_circle",
+                    },
+                )
+            return
+        logger.info("Etapa 0: Hoje não é feriado :( .")
+
         with Camoufox(
             humanize=True,
             headless=headless,
