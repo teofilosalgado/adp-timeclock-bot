@@ -121,7 +121,7 @@ def run(headless: bool, dry_run: bool) -> None:
             logger.info("Etapa 4: Preenchendo credenciais e TOTP...")
             username_input = page.locator(USERNAME_SELECTOR)
             username_input.wait_for(state="visible")
-            username_input.fill(get_settings().das_id)
+            username_input.fill(get_settings().username)
 
             page.locator(PASSWORD_SELECTOR).fill(get_settings().password)
 
