@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 import pyotp
 import requests
 from camoufox.sync_api import Camoufox
-from ics import Calendar
+from ics import Calendar, Event
 
 from adp_timeclock_bot.constant import NOW
 from adp_timeclock_bot.util import (
@@ -38,10 +38,13 @@ PUNCH_BUTTON_SELECTOR = (
 )
 
 
-def is_holiday() -> bool:
+def is_holiday() -> Event | None:
     calendar_file_content = get_calendar_file_path().read_text(encoding="utf-8")
     calendar = Calendar(calendar_file_content)
-    return any(get_event_date(event) == NOW for event in calendar.events)
+    event = next(
+        iter(event for event in calendar.events if get_event_date(event) == NOW), None
+    )
+    return event
 
 
 def _generate_totp(secret: str, min_remaining_seconds: int = 4) -> str:
@@ -65,16 +68,17 @@ def run(headless: bool, dry_run: bool) -> None:
         }
 
         logger.info("Etapa 0: Checando se hoje é feriado...")
-        if is_holiday():
+        event = is_holiday()
+        if event is not None:
             logger.info("Etapa 0: Hoje é feriado, execução suspendida.")
             ntfy_topic = get_settings().ntfy_topic
             if ntfy_topic:
                 requests.post(
                     ntfy_topic,
-                    data=f"Hoje, {NOW} é feriado em Londrina, PR.",
+                    data=f"Hoje, {NOW.strftime('%d/%m/%Y')} é feriado em Londrina, PR: {event.name}.",
                     headers={
                         "Title": "Processo Suspendido",
-                        "Tags": "green_circle",
+                        "Tags": "white_circle",
                     },
                 )
             return
