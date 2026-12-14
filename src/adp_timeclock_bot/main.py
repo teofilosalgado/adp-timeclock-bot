@@ -146,6 +146,7 @@ def run(headless: bool, dry_run: bool) -> None:
                 logger.info("Etapa 6: Clicando em 'Bater Ponto'...")
                 punch_button.click()
                 page.wait_for_load_state("networkidle", timeout=TIMEOUT)
+                time.sleep(5)
                 logger.info("Etapa 6: Ponto batido com sucesso.")
 
             ntfy_topic = get_settings().ntfy_topic
