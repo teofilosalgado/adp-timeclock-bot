@@ -40,7 +40,7 @@ RUN uv sync --frozen --no-dev \
 USER appuser
 ENV HOME=/home/appuser
 
-RUN --mount=type=secret,id=github_token,required=false \
+RUN --mount=type=secret,id=github_token,uid=1000,gid=1000,mode=0400,required=false \
     if [ -f /run/secrets/github_token ]; then \
         export GITHUB_TOKEN="$(cat /run/secrets/github_token)"; \
     fi \
