@@ -1,8 +1,10 @@
 # ADP Timeclock Bot
 
+![Python](https://img.shields.io/badge/python-3.14-%233670A0.svg?style=flat&logo=python&logoColor=ffdd54)
+
 Bot de automação para registro de ponto eletrônico no portal **ADP Expert Brasil**, com suporte a autenticação SSO utilizando código TOTP.
 
-## O que este projeto faz
+## Sobre
 
 O `adp-timeclock-bot` automatiza o fluxo completo de marcação de ponto usando o navegador [Camoufox](https://camoufox.com/) com simulação de interação humana (`humanize=True`), geolocalização configurável e fuso horário `America/Sao_Paulo`:
 
@@ -33,16 +35,15 @@ cp .env.example .env
 | `ADP_TIMECLOCK_BOT__LONGITUDE`   | Sim         | Longitude para geolocalização do navegador (`-180.0` a `180.0`).                        |
 | `ADP_TIMECLOCK_BOT__NTFY_TOPIC`  | Não         | URL completa do tópico [ntfy](https://ntfy.sh/) para receber notificações e evidências. |
 
-## Opções da linha de comando (CLI)
+
+## Execução
+
+### Opções da linha de comando (CLI)
 
 - `--headless` / `--headed` (`-l`): controla a visibilidade da janela do navegador (padrão: `--headed`).
 - `--dry-run` / `--full-run` (`-d`): em `--dry-run` (padrão), o botão de ponto não é pressionado; em `--full-run`, o botão é pressionado.
 
-## Execução
-
-### Local
-
-#### Opção 1: Usando `uv`
+### Opção 1: Usando `uv`
 
 1. Instale as dependências do projeto:
 
@@ -79,7 +80,7 @@ Para consultar todas as opções da CLI:
 uv run adp-timeclock-bot --help
 ```
 
-#### Opção 2: Usando Podman (`run.sh`)
+### Opção 2: Usando Podman (`run.sh`)
 
 O script `run.sh` constrói a imagem `adp-timeclock-bot:latest` a partir do `Dockerfile` e executa o container carregando o arquivo `.env`:
 
